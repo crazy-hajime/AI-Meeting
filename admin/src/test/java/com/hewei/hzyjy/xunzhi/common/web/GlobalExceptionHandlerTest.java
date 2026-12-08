@@ -63,6 +63,7 @@ class GlobalExceptionHandlerTest {
             return sessionId;
         }
 
+        @SuppressWarnings("unused")
         public void setSessionId(String sessionId) {
             this.sessionId = sessionId;
         }

@@ -1,10 +1,5 @@
 package com.hewei.hzyjy.xunzhi.agent.dao.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.hewei.hzyjy.xunzhi.common.database.BaseDO;
-import com.hewei.hzyjy.xunzhi.common.database.BaseMessage;
 import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;

@@ -840,6 +840,7 @@ public class XunfeiAudioService {
         private boolean finalized;
         private Integer bg;
         private Integer ed;
+        @SuppressWarnings("unused")
         private long updatedAt;
 
         private SegmentState(int segId) {

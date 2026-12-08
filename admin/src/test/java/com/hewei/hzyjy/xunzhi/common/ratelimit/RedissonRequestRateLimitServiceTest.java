@@ -7,7 +7,7 @@ import org.redisson.api.RateIntervalUnit;
 import org.redisson.api.RateType;
 import org.redisson.api.RedissonClient;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -31,7 +31,7 @@ class RedissonRequestRateLimitServiceTest {
 
         assertTrue(service.tryAcquire("user:alice", null));
         verify(rateLimiter).trySetRate(RateType.OVERALL, 20L, 1L, RateIntervalUnit.SECONDS);
-        verify(rateLimiter).expire(60L, TimeUnit.SECONDS);
+        verify(rateLimiter).expire(Duration.ofSeconds(60L));
         verify(rateLimiter).tryAcquire(1L);
     }
 
@@ -64,7 +64,7 @@ class RedissonRequestRateLimitServiceTest {
         assertTrue(service.tryAcquire("user:bob", null));
 
         verify(rateLimiter, times(1)).trySetRate(RateType.OVERALL, 20L, 1L, RateIntervalUnit.SECONDS);
-        verify(rateLimiter, times(1)).expire(60L, TimeUnit.SECONDS);
+        verify(rateLimiter, times(1)).expire(Duration.ofSeconds(60L));
         verify(rateLimiter, times(2)).tryAcquire(1L);
     }
 

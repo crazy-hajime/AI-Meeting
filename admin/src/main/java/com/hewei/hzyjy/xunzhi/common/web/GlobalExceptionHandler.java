@@ -32,7 +32,7 @@ import java.util.Optional;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = {MethodArgumentNotValidException.class, BindException.class})
-    public Result validExceptionHandler(HttpServletRequest request, Exception ex) {
+    public Result<Void> validExceptionHandler(HttpServletRequest request, Exception ex) {
         BindingResult bindingResult = ex instanceof MethodArgumentNotValidException methodArgumentNotValidException
                 ? methodArgumentNotValidException.getBindingResult()
                 : ((BindException) ex).getBindingResult();
@@ -42,7 +42,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(value = ConstraintViolationException.class)
-    public Result constraintViolationExceptionHandler(HttpServletRequest request, ConstraintViolationException ex) {
+    public Result<Void> constraintViolationExceptionHandler(HttpServletRequest request, ConstraintViolationException ex) {
         String exceptionStr = ex.getConstraintViolations().stream()
                 .findFirst()
                 .map(item -> item.getMessage())
@@ -52,20 +52,20 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(value = HttpMessageNotReadableException.class)
-    public Result httpMessageNotReadableExceptionHandler(HttpServletRequest request, HttpMessageNotReadableException ex) {
+    public Result<Void> httpMessageNotReadableExceptionHandler(HttpServletRequest request, HttpMessageNotReadableException ex) {
         String exceptionStr = "请求体不能为空或格式错误";
         log.error("[{}] {} [ex] {}", request.getMethod(), getUrl(request), exceptionStr);
         return Results.failure(BaseErrorCode.CLIENT_ERROR.code(), exceptionStr);
     }
 
     @ExceptionHandler(value = IllegalArgumentException.class)
-    public Result illegalArgumentExceptionHandler(HttpServletRequest request, IllegalArgumentException ex) {
+    public Result<Void> illegalArgumentExceptionHandler(HttpServletRequest request, IllegalArgumentException ex) {
         log.error("[{}] {} [ex] {}", request.getMethod(), getUrl(request), ex.getMessage());
         return Results.failure(BaseErrorCode.CLIENT_ERROR.code(), ex.getMessage());
     }
 
     @ExceptionHandler(value = {AbstractException.class})
-    public Result abstractException(HttpServletRequest request, AbstractException ex) {
+    public Result<Void> abstractException(HttpServletRequest request, AbstractException ex) {
         if (ex.getCause() != null) {
             log.error("[{}] {} [ex] {}", request.getMethod(), request.getRequestURL().toString(), ex.toString(), ex.getCause());
             return Results.failure(ex);
@@ -75,7 +75,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(value = Throwable.class)
-    public Result defaultErrorHandler(HttpServletRequest request, Throwable throwable) {
+    public Result<Void> defaultErrorHandler(HttpServletRequest request, Throwable throwable) {
         log.error("[{}] {} ", request.getMethod(), getUrl(request), throwable);
         if (Objects.equals(throwable.getClass().getSuperclass().getSimpleName(), AbstractException.class.getSimpleName())) {
             String errorCode = ReflectUtil.getFieldValue(throwable, "errorCode").toString();
@@ -86,7 +86,7 @@ public class GlobalExceptionHandler {
     }
 
     private String getUrl(HttpServletRequest request) {
-        if (StringUtils.isEmpty(request.getQueryString())) {
+        if (!StringUtils.hasText(request.getQueryString())) {
             return request.getRequestURL().toString();
         }
         return request.getRequestURL().toString() + "?" + request.getQueryString();

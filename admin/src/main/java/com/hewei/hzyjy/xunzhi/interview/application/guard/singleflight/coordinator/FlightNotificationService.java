@@ -43,6 +43,7 @@ public class FlightNotificationService {
         stringRedisTemplate.opsForStream().add(StreamRecords.mapBacked(body).withStreamKey(streamKey(requestKey)));
     }
 
+    @SuppressWarnings("unchecked")
     public FlightStatus waitForTerminalEvent(String requestKey, long blockTimeoutMillis) {
         List<MapRecord<String, Object, Object>> records = stringRedisTemplate.opsForStream().read(
                 StreamReadOptions.empty().count(1).block(Duration.ofMillis(Math.max(1L, blockTimeoutMillis))),

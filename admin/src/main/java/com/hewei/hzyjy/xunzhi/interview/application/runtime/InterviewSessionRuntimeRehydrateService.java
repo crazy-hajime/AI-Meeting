@@ -842,7 +842,6 @@ public class InterviewSessionRuntimeRehydrateService {
         return normalized;
     }
 
-    @SuppressWarnings("unchecked")
     private Map<String, Object> asObjectMap(Object value) {
         if (value instanceof Map<?, ?> mapValue) {
             Map<String, Object> mapped = new LinkedHashMap<>();

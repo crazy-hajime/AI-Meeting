@@ -31,6 +31,7 @@ public class InterviewScoreServiceImpl implements InterviewScoreService {
                     + "redis.call('EXPIRE', KEYS[2], tonumber(ARGV[2])) "
                     + "redis.call('EXPIRE', KEYS[3], tonumber(ARGV[2])) "
                     + "return {sum, cnt, avg}";
+    @SuppressWarnings("rawtypes")
     private static final DefaultRedisScript<List> SCORE_AGGREGATE_UPDATE_SCRIPT = initScoreAggregateScript();
 
     private final InterviewCacheStore interviewCacheStore;
@@ -172,6 +173,7 @@ public class InterviewScoreServiceImpl implements InterviewScoreService {
         }
     }
 
+    @SuppressWarnings("rawtypes")
     private static DefaultRedisScript<List> initScoreAggregateScript() {
         DefaultRedisScript<List> script = new DefaultRedisScript<>();
         script.setScriptText(SCORE_AGGREGATE_UPDATE_SCRIPT_TEXT);

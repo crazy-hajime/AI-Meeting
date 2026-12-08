@@ -8,7 +8,7 @@ import org.redisson.api.RateType;
 import org.redisson.api.RedissonClient;
 import org.springframework.stereotype.Service;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 /**
  * Distributed request rate limiter backed by Redisson.
@@ -43,7 +43,7 @@ public class RedissonRequestRateLimitService implements RequestRateLimitService 
                 policy.timeWindowSeconds(),
                 RateIntervalUnit.SECONDS
         );
-        limiter.expire(resolveExpirationSeconds(policy.timeWindowSeconds()), TimeUnit.SECONDS);
+        limiter.expire(Duration.ofSeconds(resolveExpirationSeconds(policy.timeWindowSeconds())));
     }
 
     private long resolveExpirationSeconds(long timeWindowSeconds) {

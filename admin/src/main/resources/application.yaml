@@ -50,14 +50,14 @@ spring:
   ai:
     openai:
       api-key: ${SPRING_AI_OPENAI_API_KEY:sk-xxxxxxxxxxxxx}
-      base-url: ${SPRING_AI_OPENAI_BASE_URL:https://api.openai.com}
+      base-url: ${SPRING_AI_OPENAI_BASE_URL:https://api.deepseek.com}
       chat:
         options:
-          model: ${SPRING_AI_OPENAI_MODEL:gpt-4o-mini}
+          model: ${SPRING_AI_OPENAI_MODEL:deepseek-v4-pro}
           temperature: ${SPRING_AI_OPENAI_TEMPERATURE:0.7}
       embedding:
         options:
-          model: ${SPRING_AI_OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+          model: ${SPRING_AI_OPENAI_EMBEDDING_MODEL:deepseek-embedding-v1}
 
 management:
   endpoints:
@@ -90,6 +90,12 @@ xunfei:
 xunzhi-agent:
   security:
     require-xunfei-secrets: true
+  job:
+    enabled: ${XUNZHI_JOB_ENABLED:true}
+    auto-crawl-enabled: ${XUNZHI_JOB_AUTO_CRAWL_ENABLED:true}
+    cron: ${XUNZHI_JOB_CRAWL_CRON:0 30 6 * * ?}
+    batch-size: ${XUNZHI_JOB_CRAWL_BATCH_SIZE:500}
+    ai-profile-enabled: ${XUNZHI_JOB_AI_PROFILE_ENABLED:true}
   storage:
     base-dir: ${XUNZHI_STORAGE_BASE_DIR:${user.home}/.xunzhi-agent}
     upload-temp-dir: ${XUNZHI_MULTIPART_TEMP_DIR:${xunzhi-agent.storage.base-dir}/temp/upload}

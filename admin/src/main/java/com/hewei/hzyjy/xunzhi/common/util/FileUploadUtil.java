@@ -1,9 +1,5 @@
 package com.hewei.hzyjy.xunzhi.common.util;
 
-import com.hewei.hzyjy.xunzhi.common.convention.exception.ClientException;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -43,20 +39,6 @@ public class FileUploadUtil {
         public long getMaxSize() {
             return maxSize;
         }
-    }
-
-    /**
-     * 获取文件扩展名
-     * 
-     * @param filename 文件名
-     * @return 文件扩展名（包含点号）
-     */
-    private static String getFileExtension(String filename) {
-        int lastDotIndex = filename.lastIndexOf('.');
-        if (lastDotIndex == -1) {
-            return "";
-        }
-        return filename.substring(lastDotIndex);
     }
 
 }
